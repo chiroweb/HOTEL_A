@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WYNDHAM Songjeong — Hero v2</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:          #F4F0E6;
+  --bg-subtle:   #EDE8DB;
+  --text:        #0A0A0A;
+  --text-muted:  #6B6258;
+  --hairline:    #D8D2C2;
+  --accent-warm: #7A6A4F;
+  --accent-cool: #1E2A3F;
+
+  --space-md:  12px;
+  --space:     16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+  --space-4xl: 80px;
+
+  --ease:             cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration-reveal:  0.75s;
+  --duration-hover:   0.4s;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--bg); }
+body {
+  color: var(--text);
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', 'Pretendard Variable', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* ── Paper grain (페이지 전체) ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 100;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+}
+
+/* ─────────────  HEADER  ───────────── */
+.header {
+  position: fixed; top: 0; left: 0; right: 0;
+  padding: 22px 80px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-lg);
+  z-index: 50;
+  background: rgba(244, 240, 230, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.header__left  { display: flex; gap: var(--space-xl); align-items: center; }
+.header__right { display: flex; gap: var(--space-lg); align-items: center; justify-content: flex-end; }
+
+/* Menu button */
+.header__btn {
+  background: none; border: none; padding: 0;
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.25s var(--ease);
+}
+.header__btn:hover { color: var(--text); }
+
+/* CSS-drawn 3-line menu glyph (no icon library) */
+.menu-glyph {
+  width: 16px; height: 10px;
+  position: relative; display: inline-block;
+}
+.menu-glyph::before, .menu-glyph::after, .menu-glyph i {
+  content: ''; position: absolute;
+  left: 0; width: 100%; height: 1px;
+  background: currentColor;
+  transition: background 0.25s var(--ease);
+}
+.menu-glyph::before { top: 0; }
+.menu-glyph::after  { bottom: 0; }
+.menu-glyph i { top: 50%; transform: translateY(-50%); }
+
+/* Brand mark — centered */
+.brand {
+  display: flex; flex-direction: column; align-items: center;
+  text-decoration: none; color: var(--text);
+  line-height: 1;
+}
+.brand__ornament {
+  width: 56px; height: 1px;
+  background: var(--text);
+  margin-bottom: 10px;
+}
+.brand__name {
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  padding-left: 0.34em; /* compensate trailing tracking */
+}
+.brand__sub {
+  margin-top: 6px;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+}
+
+/* Lang toggle */
+.header__lang {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100%/0% 1px no-repeat;
+  padding-bottom: 2px;
+  transition: background-size var(--duration-hover) var(--ease),
+              color 0.25s var(--ease);
+}
+.header__lang:hover { background-size: 100% 1px; color: var(--text); }
+.header__lang .sep { opacity: 0.4; margin: 0 4px; }
+
+/* Reserve CTA — outline only (per DESIGN_GUIDE: 솔리드 금지) */
+.cta {
+  font-family: 'Pretendard Variable', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--text);
+  text-decoration: none;
+  padding: 10px 18px;
+  border: 1px solid var(--text);
+  display: inline-flex; align-items: center; gap: 12px;
+  transition: background var(--duration-hover) var(--ease),
+              color var(--duration-hover) var(--ease);
+}
+.cta:hover { background: var(--text); color: var(--bg); }
+.cta__arrow { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+/* ─────────────  HERO  ───────────── */
+.hero {
+  /* 비디오를 화면 하단부로 — 헤더 아래 큰 여백 → 비디오 → 스크롤 시 메타 */
+  padding: clamp(180px, 32vh, 360px) 80px 64px;
+  max-width: 1360px;          /* content max 1200 + 80×2 padding */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--bg-subtle);
+  border: 1px solid var(--hairline);
+  overflow: hidden;
+}
+.hero__media video,
+.hero__media img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  filter: saturate(92%) contrast(1.04) brightness(0.99);
+}
+
+/* Placeholder state — diagonal hairline pattern, center play indicator */
+.hero__media--placeholder {
+  display: flex; align-items: center; justify-content: center;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      var(--bg-subtle) 0 14px,
+      rgba(216, 210, 194, 0.55) 14px 15px
+    );
+}
+.placeholder-content {
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  padding: 32px 40px;
+}
+.placeholder-content .play {
+  display: inline-block;
+  width: 0; height: 0;
+  border-left: 18px solid var(--text);
+  border-top: 11px solid transparent;
+  border-bottom: 11px solid transparent;
+  margin-bottom: 18px;
+}
+
+.hero__media .media-cap {
+  position: absolute; left: 16px; bottom: 16px;
+  background: var(--bg);
+  padding: 6px 10px;
+  border: 1px solid var(--accent-cool);
+  color: var(--accent-cool);
+}
+
+/* Meta strip below hero */
+.hero__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-lg);
+  margin-top: var(--space-lg);
+  border-top: 1px solid var(--hairline);
+}
+
+/* ── Reveal motion (single language) ── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity var(--duration-reveal) var(--ease),
+              transform var(--duration-reveal) var(--ease);
+  will-change: opacity, transform;
+}
+[data-reveal].in { opacity: 1; transform: translateY(0); }
+
+/* ─────────────  RESPONSIVE  ───────────── */
+@media (max-width: 1024px) {
+  .header { padding: 18px 48px; }
+  .hero   { padding: clamp(140px, 28vh, 280px) 48px 48px; }
+}
+@media (max-width: 720px) {
+  .header {
+    padding: 14px 20px;
+    grid-template-columns: auto 1fr auto;
+  }
+  .header__left { gap: var(--space); }
+  .header__right { gap: var(--space-md); }
+  .header__lang { display: none; }
+  .brand__sub { display: none; }
+  .brand__ornament { width: 36px; margin-bottom: 7px; }
+  .brand__name { font-size: 13px; letter-spacing: 0.28em; padding-left: 0.28em; }
+  .cta { padding: 8px 14px; font-size: 11px; gap: 8px; }
+  .hero { padding: clamp(120px, 22vh, 200px) 20px 32px; }
+  .hero__media { aspect-ratio: 4 / 5; }
+  .placeholder-content { padding: 24px 28px; }
+  .hero__meta { flex-direction: column; gap: 10px; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header__left">
+    <button class="header__btn" type="button" aria-label="Menu">
+      <span class="menu-glyph"><i></i></span>
+      <span>MENU</span>
+    </button>
+  </div>
+
+  <a href="/" class="brand" aria-label="Wyndham Songjeong — Home">
+    <div class="brand__ornament" aria-hidden="true"></div>
+    <div class="brand__name">WYNDHAM</div>
+    <div class="brand__sub mono">( SONGJEONG · BUSAN )</div>
+  </a>
+
+  <div class="header__right">
+    <a href="#" class="header__lang">EN<span class="sep">/</span>KO</a>
+    <a href="#book" class="cta">
+      <span>RESERVE</span>
+      <span class="cta__arrow">→</span>
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <!--
+    HERO MEDIA SLOT — 비디오 제작 완료 후 placeholder 블록을 아래 video 태그로 교체.
+
+    <video autoplay muted loop playsinline poster="./assets/hero-poster.jpg">
+      <source src="./assets/hero-reel.mp4" type="video/mp4">
+      <source src="./assets/hero-reel.webm" type="video/webm">
+    </video>
+  -->
+  <div class="hero__media hero__media--placeholder" data-reveal>
+    <div class="placeholder-content">
+      <div class="play" aria-hidden="true"></div>
+      <div class="mono">( 01 — REEL / 영상 제작중 · VIDEO IN PRODUCTION )</div>
+    </div>
+    <span class="mono media-cap">( 01 — REEL )</span>
+  </div>
+
+  <div class="hero__meta" data-reveal style="transition-delay: .15s">
+    <div class="mono">( 송정 — N 35.1789° / E 129.2009° )</div>
+    <div class="mono">( SCROLL ↓ )</div>
+  </div>
+</section>
+
+<script>
+  // 단일 모션: fade + translateY
+  window.addEventListener('load', () => {
+    document.querySelectorAll('[data-reveal]').forEach(el =>
+      requestAnimationFrame(() => el.classList.add('in'))
+    );
+  });
+</script>
+
+</body>
+</html>
